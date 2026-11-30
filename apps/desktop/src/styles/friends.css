@@ -1,0 +1,352 @@
+/* ── the friends list ─────────────────────────────── */
+
+.friends {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.friend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.friend-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.friend-head > .icon {
+  color: var(--fg-3);
+  transition: transform var(--t-fast) var(--ease-out);
+}
+
+.friend-id {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.friend-name {
+  font-size: 17px;
+  line-height: 1.1;
+  font-stretch: 85%;
+}
+
+/* The name's button opens the friend from anywhere in the head; buttons in the head sit above it. */
+.friend-open {
+  display: flex;
+  min-width: 0;
+  text-align: left;
+}
+
+.friend-head .friend-open::after {
+  content: "";
+  position: absolute;
+  inset: -12px -12px -6px;
+  border-radius: var(--r-card) var(--r-card) 6px 6px;
+}
+
+.friend-head .friend-open:focus-visible {
+  outline: none;
+}
+
+.friend-head .friend-open:focus-visible::after {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.friend-head .btn {
+  position: relative;
+  z-index: 1;
+}
+
+.friend-head:hover > .icon {
+  color: var(--fg);
+  transform: translateX(2px);
+}
+
+/* What goes each way, as plain sentences under the name: only what there is. */
+.friend-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 48px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--fg-2);
+}
+
+.friend-head + .friend-lines {
+  margin-top: -4px;
+}
+
+.friend-lines b {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.friend-lines .level {
+  color: var(--fg-2);
+}
+
+/* What a friend shares that waits on T3 Code, and the one click: an inset tray. */
+.open-in-t3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 10px;
+  background: var(--tray);
+}
+
+.friend > .open-in-t3 {
+  margin: 0 -6px;
+}
+
+.open-in-t3-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 13px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.open-in-t3-text b {
+  font-weight: 600;
+}
+
+/* Offline, or removed you: a quiet line, no card. */
+.friend.is-quiet {
+  padding: 0;
+  background: transparent;
+}
+
+.friend.is-quiet .friend-head {
+  width: 100%;
+  gap: 10px;
+  padding: 7px 12px 7px 16px;
+  border-radius: var(--r-card);
+}
+
+.friend.is-quiet .friend-head:hover {
+  background: var(--surface);
+}
+
+.friend.is-quiet .avatar {
+  --cut: var(--bg);
+}
+
+.friend.is-quiet .friend-name {
+  flex: 0 1 auto;
+  font-size: 15px;
+  color: var(--fg-2);
+}
+
+.friend.is-quiet .link-line {
+  flex: none;
+  color: var(--fg-3);
+}
+
+.quiet-summary {
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+/* ── empty list: an empty seat ────────────────────── */
+
+.scroll-body.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100%;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 32px 28px;
+  text-align: center;
+}
+
+.empty .lobby {
+  padding-bottom: 8px;
+}
+
+.empty-title {
+  font-size: 21px;
+}
+
+.empty-text {
+  color: var(--fg-2);
+  line-height: 1.5;
+  text-wrap: pretty;
+  margin-bottom: 6px;
+}
+
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ── a friend's dev servers: calm rows in a tonal tray ─── */
+
+.ports {
+  display: flex;
+  flex-direction: column;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--tray);
+}
+
+.friend > .ports {
+  margin: 0 -6px;
+}
+
+.port {
+  border-radius: 8px;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+
+.port.is-expanded {
+  background: var(--surface);
+}
+
+.port-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 4px 4px 9px;
+}
+
+.port-id {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.port-title,
+.my-server-title {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.port-title b,
+.my-server-title b {
+  min-width: 0;
+  font: 600 12.5px/1.2 var(--ui);
+}
+
+.port-title .mono,
+.my-server-title .mono {
+  flex: none;
+  color: var(--fg-3);
+}
+
+/* What runs there: short, so the long project name gives way first. */
+.port-detail {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--fg-3);
+}
+
+.port-state {
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--fg-3);
+}
+
+/* Open: theirs, so the words wear their colour. */
+.port-state.is-open {
+  color: var(--fc-ink);
+}
+
+.port-state.is-problem {
+  color: var(--fg-2);
+}
+
+.port-more-toggle .icon {
+  transition: transform var(--t-med) var(--ease-out);
+}
+
+.port-more-toggle[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+
+.port-more {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 4px 4px;
+  animation: fade-in var(--t-med) var(--ease-out);
+}
+
+.url {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  padding-right: 2px;
+  border-radius: 7px;
+  background: var(--tray);
+}
+
+.url-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  height: 100%;
+  align-items: center;
+  padding: 0 6px 0 8px;
+  border-radius: 7px;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--fg);
+  letter-spacing: -0.03em;
+}
+
+.url-open:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--fg-3);
+  text-underline-offset: 3px;
+}
+
+.url-start {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.url-end {
+  flex: none;
+  color: var(--fg-3);
+}
+
+.port-more-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.port-more-actions:not(:has(.btn)) {
+  display: none;
+}

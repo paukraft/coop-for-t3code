@@ -1,0 +1,37 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "What the panel's UI may do: its own commands, hearing its events, the clipboard, and opening T3 Code pairing links and T3 Code's site. Friends' dev servers open from Rust (open_port), only at addresses the node computed. Ports are digits only, so no pattern matches a URL with userinfo or another host.",
+  "windows": [
+    "panel"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "clipboard-manager:allow-write-text",
+    "clipboard-manager:allow-read-text",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "t3code://pair[?]pairingUrl=http%3A%2F%2Flocalhost%3A[1-9]%2Fpair%23token%3D*"
+        },
+        {
+          "url": "t3code://pair[?]pairingUrl=http%3A%2F%2Flocalhost%3A[1-9][0-9]%2Fpair%23token%3D*"
+        },
+        {
+          "url": "t3code://pair[?]pairingUrl=http%3A%2F%2Flocalhost%3A[1-9][0-9][0-9]%2Fpair%23token%3D*"
+        },
+        {
+          "url": "t3code://pair[?]pairingUrl=http%3A%2F%2Flocalhost%3A[1-9][0-9][0-9][0-9]%2Fpair%23token%3D*"
+        },
+        {
+          "url": "t3code://pair[?]pairingUrl=http%3A%2F%2Flocalhost%3A[1-9][0-9][0-9][0-9][0-9]%2Fpair%23token%3D*"
+        },
+        {
+          "url": "https://t3.codes/"
+        }
+      ]
+    }
+  ]
+}

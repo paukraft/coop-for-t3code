@@ -1,0 +1,25 @@
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# JS / Bun
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+
+# Rust / Tauri
+target/
+*.rs.bk
+apps/desktop/src-tauri/gen/schemas/
+
+# Env / local secrets
+.env
+.env.*
+!.env.example
+
+# Website prerender scratch
+dist-ssr/
+*.mp4

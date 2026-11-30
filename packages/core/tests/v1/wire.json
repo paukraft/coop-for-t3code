@@ -1,0 +1,213 @@
+{
+  "control": [
+    {
+      "type": "state",
+      "name": "Pau",
+      "appVersion": "0.1.0",
+      "t3Version": "0.1.11",
+      "scopes": [
+        "orchestration:read"
+      ],
+      "permissions": [
+        "orchestration:read"
+      ],
+      "ports": [
+        {
+          "port": 5173,
+          "projectId": "p1",
+          "projectTitle": "Game",
+          "threadId": "t1",
+          "label": "vite"
+        },
+        {
+          "port": 7777,
+          "projectId": null,
+          "projectTitle": null,
+          "threadId": null,
+          "label": null
+        }
+      ],
+      "projects": [
+        "Game"
+      ],
+      "sessions": [
+        {
+          "id": "s1",
+          "name": "Jam",
+          "live": true,
+          "liveSince": "2026-11-30T12:00:00Z"
+        }
+      ],
+      "invites": [
+        {
+          "id": "s2",
+          "name": "Art",
+          "live": false,
+          "liveSince": null
+        }
+      ],
+      "hidden": true
+    },
+    {
+      "type": "heartbeat"
+    },
+    {
+      "type": "knock",
+      "session": "s1",
+      "text": "let me in"
+    },
+    {
+      "type": "knock",
+      "session": null,
+      "text": ""
+    },
+    {
+      "type": "leave",
+      "session": "s1"
+    }
+  ],
+  "pairRequest": [
+    {
+      "nonce": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+      "name": "Max",
+      "commit": "YaH7AmRA4l9rWZzoDedc0mZ6FQ10DP3LfMW8lEnFazs"
+    }
+  ],
+  "joinReveal": [
+    {
+      "value": "CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg"
+    }
+  ],
+  "pairResponse": [
+    {
+      "type": "accepted",
+      "name": "Pau"
+    },
+    {
+      "type": "accepted",
+      "name": "Pau",
+      "session": "Jam"
+    },
+    {
+      "type": "rejected",
+      "reason": "expired"
+    },
+    {
+      "type": "challenge",
+      "value": "CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg"
+    },
+    {
+      "type": "waiting",
+      "name": "Pau",
+      "session": "Jam",
+      "friend": false
+    },
+    {
+      "type": "waiting",
+      "name": "Pau",
+      "friend": false
+    },
+    {
+      "type": "declined"
+    },
+    {
+      "type": "busy"
+    },
+    {
+      "type": "notRunning",
+      "name": "Pau",
+      "session": "Jam"
+    }
+  ],
+  "meetRequest": [
+    {
+      "access": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc"
+    }
+  ],
+  "meetResponse": [
+    {
+      "type": "invite",
+      "invite": {
+        "endpointId": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+        "name": "Pau",
+        "nonce": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+        "v": 1
+      }
+    },
+    {
+      "type": "invite",
+      "invite": {
+        "endpointId": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+        "name": "Pau",
+        "nonce": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+        "session": "Jam",
+        "v": 2
+      }
+    },
+    {
+      "type": "refused",
+      "reason": "wrongCode"
+    }
+  ],
+  "t3Request": [
+    {
+      "type": "http",
+      "method": "POST",
+      "pathAndQuery": "/mcp?x=1",
+      "headers": [
+        [
+          "x-coop-auth",
+          "link"
+        ],
+        [
+          "accept",
+          "*/*"
+        ]
+      ]
+    },
+    {
+      "type": "wsOpen",
+      "pathAndQuery": "/ws",
+      "headers": [
+        [
+          "x-coop-auth",
+          "client"
+        ]
+      ]
+    }
+  ],
+  "t3Response": [
+    {
+      "type": "http",
+      "status": 503,
+      "headers": [
+        [
+          "content-type",
+          "text/plain"
+        ]
+      ]
+    },
+    {
+      "type": "wsAccepted",
+      "headers": []
+    }
+  ],
+  "tunnelRequest": [
+    {
+      "port": 5173
+    }
+  ],
+  "tunnelResponse": [
+    {
+      "type": "open"
+    },
+    {
+      "type": "denied",
+      "reason": "not shared"
+    }
+  ],
+  "links": [
+    "coop-for-t3code://invite/eyJlbmRwb2ludElkIjoiOGE4OGUzZGQ3NDA5ZjE5NWZkNTJkYjJkM2NiYTVkNzJjYTY3MDliZjFkOTQxMjFiZjM3NDg4MDFiNDBmNmY1YyIsIm5hbWUiOiJQYXUiLCJub25jZSI6IkJ3Y0hCd2NIQndjSEJ3Y0hCd2NIQndjSEJ3Y0hCd2NIQndjSEJ3Y0hCd2MiLCJ2IjoxfQ",
+    "coop-for-t3code://join/eyJlbmRwb2ludElkIjoiOGE4OGUzZGQ3NDA5ZjE5NWZkNTJkYjJkM2NiYTVkNzJjYTY3MDliZjFkOTQxMjFiZjM3NDg4MDFiNDBmNmY1YyIsIm5hbWUiOiJQYXUiLCJub25jZSI6IkJ3Y0hCd2NIQndjSEJ3Y0hCd2NIQndjSEJ3Y0hCd2NIQndjSEJ3Y0hCd2MiLCJzZXNzaW9uIjoiSmFtIiwidiI6Mn0"
+  ]
+}

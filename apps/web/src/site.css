@@ -1,0 +1,1482 @@
+/* The site in the app's own terms (tokens.css): warm night, people get colour, marigold is you,
+   red only where code can run. Things group by tone, never by a line. */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 16px/1.55 var(--ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h3,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.display {
+  font-family: var(--display);
+  font-stretch: var(--display-wdth);
+  font-weight: 720;
+  letter-spacing: -0.01em;
+}
+
+.mono {
+  font-family: var(--mono);
+  letter-spacing: -0.01em;
+}
+
+.hint {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--fg-3);
+  text-wrap: pretty;
+}
+
+.muted {
+  color: var(--fg-3);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.truncate {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+  display: block;
+}
+
+/* the app's keycaps, a size up for the page */
+.btn-cta {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 11px;
+  font-size: 15px;
+  gap: 9px;
+}
+.btn-cta.btn-signal {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -3px 0 var(--signal-lip);
+}
+.btn-cta.btn-key {
+  box-shadow: inset 0 1px 0 var(--key-top), inset 0 -3px 0 var(--key-lip), 0 0 0 1px var(--line);
+}
+.btn:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+/* the live dot, as on a running session */
+.live-dot {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+  animation: live 3.2s ease-in-out infinite;
+}
+@keyframes live {
+  0%,
+  60%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--signal) 0%, transparent);
+  }
+  20% {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--signal) 30%, transparent);
+  }
+}
+
+/* "T3 Code": the mark at the word's cap height */
+.t3-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.14em;
+  white-space: nowrap;
+}
+.t3-name svg {
+  height: 0.7em;
+  width: auto;
+  align-self: center;
+  translate: 0 0.02em;
+}
+
+/* faces blink now and then; the eyes' shift comes from useEyes */
+.avatar-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: translate 160ms var(--ease-out);
+}
+g.avatar-eyes {
+  animation: eyes-blink 5.4s infinite;
+}
+@keyframes eyes-blink {
+  0%,
+  95.5%,
+  100% {
+    scale: 1 1;
+  }
+  97% {
+    scale: 1 0.12;
+  }
+}
+
+/* ── layout ───────────────────────────────────────── */
+
+.nav,
+.hero-body,
+.section,
+.footer {
+  width: min(1160px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.section {
+  padding-top: 136px;
+  scroll-margin-top: 24px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  color: var(--fg-3);
+}
+
+h2 {
+  max-width: 20em;
+  margin-top: 12px;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* ── hero ─────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand img {
+  display: block;
+}
+.brand-co {
+  font-size: 28px;
+  line-height: 1;
+}
+.brand-for {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--fg-3);
+}
+.brand.is-small .brand-co {
+  font-size: 22px;
+}
+.brand.is-small .brand-for {
+  font-size: 13px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.nav-links > a:not(.btn) {
+  padding: 8px 12px;
+  border-radius: var(--r-btn);
+  color: var(--fg-2);
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
+}
+.nav-links > a:not(.btn):hover {
+  background: var(--control);
+  color: var(--fg);
+}
+.nav-links .btn {
+  height: 36px;
+  margin-left: 6px;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .nav-links > a:not(.btn) {
+    display: none;
+  }
+  .brand-for {
+    display: none;
+  }
+}
+
+/* the copy, centred, and under it the two T3 Codes */
+.hero-body {
+  display: grid;
+  justify-items: center;
+  gap: 40px;
+  padding-top: clamp(32px, 7svh, 72px);
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+h1 {
+  max-width: 13em;
+  font-size: clamp(42px, 5.4vw, 76px);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.hero-sub {
+  max-width: 31em;
+  margin-top: 20px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.5;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 26px;
+  margin-top: 22px;
+  font-size: 12.5px;
+  color: var(--fg-3);
+}
+.trust > span:not(.trust-os) {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
+.trust > span:not(.trust-os) + span:not(.trust-os)::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin-left: -11px;
+  margin-right: -7px;
+  border-radius: 50%;
+  background: var(--fg-3);
+  opacity: 0.6;
+}
+.trust-os {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.trust-os svg {
+  width: auto;
+  height: 13px;
+}
+
+/* the install button: both labels laid out, so it keeps its width while they cross-fade */
+.install-icon > * {
+  transition: opacity 180ms ease;
+}
+.install-check,
+.install[data-state="copied"] .install-copy {
+  opacity: 0;
+}
+.install[data-state="copied"] .install-check {
+  opacity: 1;
+}
+.install-labels {
+  display: inline-grid;
+  text-align: left;
+}
+.install-label {
+  grid-area: 1 / 1;
+  transition:
+    opacity 180ms ease,
+    transform 220ms var(--ease-out);
+}
+.install-label + .install-label {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.install:not([data-state="idle"]) .install-label:first-child {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+.install:not([data-state="idle"]) .install-label + .install-label {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── the hero's two T3 Codes (HeroPair) ───────────── */
+
+.pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  width: min(1240px, 100vw - 32px);
+}
+.pair-side {
+  min-width: 0;
+  margin: 0;
+}
+.pair-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 4px 14px;
+  font-size: 14px;
+  color: var(--fg-3);
+}
+.pair-who b {
+  font-weight: 600;
+  color: var(--fg-2);
+}
+.pair-side + .pair-side .pair-who {
+  justify-content: flex-end;
+}
+
+/* what they're up to: a note, or "typing" and its dots while they type */
+.pair-note {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.pair-dots {
+  display: none;
+  gap: 3px;
+}
+.pair-note[data-typing] {
+  color: var(--fg-2);
+}
+.pair-note[data-typing] .pair-dots {
+  display: inline-flex;
+}
+.pair-dots i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pair-dot 1.2s ease-in-out infinite;
+}
+.pair-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.pair-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes pair-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+/* the windows turn toward each other, hinged on the edges that face */
+.pair-window {
+  position: relative;
+  overflow: hidden;
+  /* all of it above the fold on a laptop */
+  height: clamp(360px, 100svh - 540px, 480px);
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--shadow-pop);
+}
+.pair-side:first-child .pair-window {
+  transform: perspective(1600px) rotateY(9deg);
+  transform-origin: right center;
+}
+.pair-side:last-child .pair-window {
+  transform: perspective(1600px) rotateY(-9deg);
+  transform-origin: left center;
+}
+.pair-window .t3 {
+  --zoom: 0.66;
+  height: 100%;
+}
+.pair-window iframe {
+  pointer-events: none;
+}
+
+/* who sent a prompt, over it as in a group chat: their face and name, placed by HeroPair */
+.pair-author {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--fc-ink);
+  white-space: nowrap;
+  transition: opacity 200ms ease;
+}
+.pair-author .avatar {
+  --s: 14px;
+  border-radius: 4.5px;
+}
+
+@media (max-width: 860px) {
+  .pair {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .pair-window {
+    height: 340px;
+    transform: none !important;
+  }
+  .pair-window .t3 {
+    --zoom: 0.52;
+  }
+  .pair-side + .pair-side .pair-who {
+    justify-content: flex-start;
+  }
+}
+
+/* ── the app, playing itself ──────────────────────── */
+
+.stage {
+  position: relative;
+  /* wider than the text column, so the two laptops read */
+  width: min(1400px, 100vw - 32px);
+  margin: 48px 0 0 50%;
+  translate: -50% 0;
+  padding: 24px 24px 28px;
+  border-radius: 28px;
+  background: var(--quiet);
+}
+
+.stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chapters li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg-3);
+  transition:
+    background-color var(--t-med) var(--ease-out),
+    color var(--t-med) var(--ease-out);
+}
+.chapters li span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--control);
+  font-size: 11px;
+}
+.chapters li[data-past] {
+  color: var(--fg-2);
+}
+.chapters li[data-now] {
+  background: var(--surface);
+  color: var(--fg);
+}
+.chapters li[data-now] span {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+.desks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+/* whose turn it is: the other laptop steps back */
+.desk {
+  transition:
+    opacity 400ms var(--ease-out),
+    filter 400ms var(--ease-out);
+}
+.stage[data-focus="host"] .desk[data-side="guest"],
+.stage[data-focus="guest"] .desk[data-side="host"] {
+  opacity: 0.38;
+  filter: saturate(0.4);
+}
+
+@keyframes tag-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+/* each person's laptop: a menu bar with Co-op in it, T3 Code below, and Co-op dropping down when used */
+
+.desk {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.desk-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.desk-who .avatar {
+  --cut: var(--quiet);
+}
+.desk-name {
+  font-size: 26px;
+  line-height: 1;
+}
+/* host or guest, in their own colour */
+.desk-role {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--fc) 22%, transparent);
+  color: var(--fc-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.desk-what {
+  font-size: 15px;
+  color: var(--fg-3);
+}
+.desk-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--shadow-pop);
+}
+.desk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 28px;
+  padding: 0 10px;
+  background: var(--well);
+}
+.desk-tray {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 22px;
+  border-radius: 6px;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+.desk-tray[data-open],
+.desk-tray:hover {
+  background: var(--control);
+}
+.desk-tray img {
+  display: block;
+}
+.desk-popover {
+  --pop: 0.74;
+  position: absolute;
+  top: 32px;
+  right: 8px;
+  z-index: 1;
+  width: 380px;
+  height: 560px;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: var(--shadow-pop), 0 24px 50px -20px rgb(0 0 0 / 0.6);
+  transform-origin: top right;
+  scale: calc(var(--pop) * 0.94);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 160ms var(--ease-out),
+    scale 200ms var(--ease-out),
+    visibility 0s 200ms;
+}
+.desk-popover[data-open] {
+  scale: var(--pop);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 160ms var(--ease-out),
+    scale 280ms var(--ease-spring);
+}
+.desk-popover iframe {
+  display: block;
+  width: 380px;
+  height: 560px;
+  border: 0;
+  background: var(--bg);
+}
+
+/* ── T3 Code: its own mock, zoomed out until its sidebar and a whole turn fit ── */
+
+.t3 {
+  --zoom: 0.62;
+  height: 460px;
+  overflow: hidden;
+}
+.t3 iframe {
+  display: block;
+  width: calc(100% / var(--zoom));
+  height: calc(100% / var(--zoom));
+  border: 0;
+  transform: scale(var(--zoom));
+  transform-origin: 0 0;
+}
+
+.lights {
+  display: inline-flex;
+  gap: 7px;
+}
+.lights i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.lights i:nth-child(2) {
+  background: #febc2e;
+}
+.lights i:nth-child(3) {
+  background: #28c840;
+}
+
+/* ── the dev server: a browser on each screen, the tunnel between them ── */
+
+/* each browser on the side nearest the other laptop, so the tunnel between them is short */
+.browser {
+  position: absolute;
+  top: 44px;
+  z-index: 1;
+  width: min(380px, 72%);
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop), 0 30px 60px -20px rgb(0 0 0 / 0.6);
+  animation: window-in 420ms var(--ease-spring);
+}
+.desk[data-side="host"] .browser {
+  right: 14px;
+}
+.desk[data-side="guest"] .browser {
+  left: 14px;
+}
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 34px;
+  padding: 0 12px;
+  background: var(--control);
+}
+.browser-url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 3px 10px;
+  border-radius: 7px;
+  background: var(--well);
+  font-size: 12px;
+  color: var(--fg-2);
+}
+.game {
+  --game-floor: var(--fg-3);
+  --game-block: var(--fg-2);
+  --game-ink: var(--fg-2);
+  display: block;
+  width: 100%;
+  aspect-ratio: 480 / 220;
+  background: var(--bg);
+  outline: none;
+  cursor: pointer;
+}
+@keyframes window-in {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+    scale: 0.95;
+  }
+}
+
+/* your friend's :5173, running from one browser to the other */
+.tunnel {
+  position: absolute;
+  visibility: hidden;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--signal) 0 10px, transparent 10px 18px);
+  background-size: 18px 100%;
+  animation: tunnel-flow 0.5s linear infinite;
+}
+.tunnel-label {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  translate: -50% 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--signal);
+  color: var(--on-signal);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+@keyframes tunnel-flow {
+  to {
+    background-position: 18px 0;
+  }
+}
+
+/* ── the arrow and its note ───────────────────────── */
+
+.pointer {
+  position: absolute;
+  visibility: hidden;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+  /* glides from spot to spot */
+  transition: translate 700ms var(--ease-out);
+}
+.pointer > svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+  fill: var(--fg);
+  stroke: var(--bg);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  translate: -3px -3px;
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.35));
+}
+.pointer[data-click] > svg {
+  fill: var(--signal);
+}
+.pointer > svg {
+  transition: scale 120ms var(--ease-out);
+}
+.pointer[data-pressing] > svg {
+  scale: 0.8;
+}
+.note {
+  position: absolute;
+  top: 34px;
+  width: max-content;
+  max-width: 300px;
+}
+/* what happens, right where you're looking */
+.note-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop), 0 18px 36px -14px rgb(0 0 0 / 0.55);
+  animation: tag-in 260ms var(--ease-out);
+  font-size: 18px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* what changed, ringed; around a click, pulsing */
+.ring {
+  position: absolute;
+  visibility: hidden;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  border-radius: 10px;
+  pointer-events: none;
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+  transition:
+    translate 500ms var(--ease-out),
+    width 500ms var(--ease-out),
+    height 500ms var(--ease-out);
+}
+.ring[data-click] {
+  animation: ring-ping 1.4s ease-out infinite;
+}
+@keyframes ring-ping {
+  from {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--signal) 55%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 16px transparent;
+  }
+}
+
+@media (max-width: 980px) {
+  .stage {
+    padding: 16px 12px 20px;
+  }
+  .desks {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .chapters li:not([data-now]) {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  /* narrow, T3 Code drops its sidebar as it does on a small window */
+  .t3 {
+    --zoom: 0.75;
+    height: 420px;
+  }
+  .desk-popover {
+    --pop: 0.7;
+  }
+}
+
+.section-sub a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 3px;
+}
+.section-sub {
+  max-width: 34em;
+  margin-top: 18px;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.55;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+
+/* ── under the hood: the two laptops, drawn on a canvas (Direct.tsx) ── */
+
+/* wider than the text column, like the stage above */
+.duo {
+  position: relative;
+  width: min(1240px, 100vw - 32px);
+  margin: 24px 0 0 50%;
+  translate: -50% 0;
+}
+.duo-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.3;
+}
+/* each name over its lid, placed by the scene */
+.duo-who {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -12px 0 0;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--fg-2);
+  transform: translateX(-50%);
+}
+@media (max-width: 700px) {
+  .duo-canvas {
+    aspect-ratio: 1.75;
+  }
+  .duo-who {
+    font-size: 12px;
+  }
+}
+
+/* ── dev servers: your T3 Code running it, your friend's browser in front with it open (DevServers.tsx) ── */
+
+.section-sub code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 0.88em;
+  color: var(--fg);
+}
+.dev-stage {
+  position: relative;
+  margin-top: 56px;
+  padding-bottom: 120px;
+}
+.dev-stage figure {
+  margin: 0;
+}
+.dev-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 4px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--fg-2);
+}
+.dev-who .avatar {
+  --cut: var(--bg);
+}
+.dev-host {
+  width: 68%;
+}
+.dev-window {
+  overflow: hidden;
+  height: 470px;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--shadow-pop);
+}
+.dev-window .t3 {
+  --zoom: 0.66;
+  height: 100%;
+}
+.dev-window iframe {
+  pointer-events: none;
+}
+/* the friend's browser, in front: lower right, over the corner of yours */
+.dev-guest {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+}
+.dev-guest .dev-who {
+  justify-content: flex-end;
+}
+.dev-browser {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow:
+    var(--shadow-pop),
+    0 40px 80px -30px rgb(0 0 0 / 0.7);
+}
+.dev-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 40px;
+  padding: 0 14px;
+  background: var(--control);
+}
+.dev-url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--well);
+  font-size: 12.5px;
+  color: var(--fg-2);
+}
+.dev-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 64px;
+}
+.dev-points h3 {
+  font-size: 22px;
+  line-height: 1.15;
+}
+.dev-points p {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--fg-3);
+  text-wrap: pretty;
+}
+
+@media (max-width: 860px) {
+  .dev-stage {
+    padding-bottom: 0;
+  }
+  .dev-host {
+    width: 100%;
+  }
+  .dev-window {
+    height: 340px;
+  }
+  .dev-guest {
+    position: relative;
+    width: 100%;
+    margin-top: 28px;
+  }
+  .dev-points {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+}
+
+/* ── control: a tile per thing the host decides ───── */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 12px 24px;
+  border-radius: 24px;
+  background: var(--surface);
+}
+.tile.is-wide {
+  grid-column: span 2;
+}
+.tile-stage {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  min-height: 156px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--tray);
+}
+.tile h3 {
+  margin: 20px 12px 0;
+  font-size: 22px;
+  line-height: 1.15;
+}
+.tile-text {
+  margin: 6px 12px 0;
+  font-size: 14.5px;
+  color: var(--fg-3);
+  text-wrap: pretty;
+}
+.tile .seg-opt {
+  height: 32px;
+  font-size: 13px;
+}
+.tile-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.tile-quiet {
+  font-size: 13.5px;
+  color: var(--fg-3);
+}
+.tile-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--fg-2);
+}
+.tile-note .avatar,
+.composer .avatar {
+  --cut: var(--tray);
+}
+
+/* projects: keycaps that light up when shared */
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 14px 0 11px;
+  border-radius: 10px;
+  background: var(--control);
+  color: var(--fg-3);
+  font-weight: 600;
+  font-size: 14px;
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
+}
+.pick-chip:hover {
+  color: var(--fg-2);
+}
+.pick-chip[aria-pressed="true"] {
+  background: var(--key);
+  color: var(--fg);
+  box-shadow: inset 0 1px 0 var(--key-top), inset 0 -2px 0 var(--key-lip), 0 0 0 1px var(--line);
+}
+.pick-box {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  border-radius: 5px;
+  background: var(--well);
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+.pick-chip[aria-pressed="true"] .pick-box {
+  background: var(--signal);
+}
+.pick-chip[aria-pressed="true"] .pick-box::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 3.5px;
+  height: 7px;
+  border: solid var(--on-signal);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 14px;
+  color: var(--fg-2);
+}
+.composer.is-off {
+  background: transparent;
+  color: var(--fg-3);
+}
+
+.ask,
+.port {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 9px 9px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 13px;
+  animation: tag-in 260ms var(--ease-out);
+}
+.ask-btns {
+  display: flex;
+  gap: 6px;
+}
+.ask-no,
+.ask-yes,
+.port-open {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-family: var(--ui);
+  font-weight: 600;
+  font-size: 12.5px;
+}
+.ask-no,
+.port-open {
+  background: var(--key);
+  box-shadow: inset 0 1px 0 var(--key-top), inset 0 -2px 0 var(--key-lip), 0 0 0 1px var(--line);
+}
+.ask-yes {
+  background: var(--signal);
+  color: var(--on-signal);
+  box-shadow: inset 0 -2px 0 var(--signal-lip);
+}
+.port {
+  transition: opacity var(--t-med) var(--ease-out);
+}
+.port.is-off {
+  opacity: 0.45;
+}
+.port.is-off .port-open {
+  background: transparent;
+  box-shadow: none;
+  color: var(--fg-3);
+}
+
+.term {
+  display: grid;
+  gap: 3px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--well);
+  font-size: 12.5px;
+  color: var(--fg-3);
+  transition:
+    background-color var(--t-med) var(--ease-out),
+    color var(--t-med) var(--ease-out);
+}
+.term span {
+  color: var(--fg);
+}
+.term.is-off span {
+  color: var(--fg-3);
+  filter: blur(3px);
+}
+.term.is-control {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+/* the session: who's in, the clock, Stop */
+.session {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 12px 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+.session .avatar {
+  --cut: var(--surface);
+}
+.session-body {
+  flex: 1;
+  min-width: 0;
+}
+.session-name {
+  font: 720 20px/1.1 var(--display);
+  font-stretch: var(--display-wdth);
+}
+.session-time {
+  font-size: 22px;
+  color: var(--fg-2);
+}
+.session.is-ended .session-name,
+.session.is-ended .session-time {
+  color: var(--fg-3);
+}
+
+@media (max-width: 980px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* two columns: Stop sits beside Git */
+  .tile.is-wide:last-child {
+    grid-column: auto;
+  }
+}
+@media (max-width: 640px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tile-stage {
+    min-height: 0;
+  }
+  .tile.is-wide {
+    grid-column: auto;
+  }
+  .session-time {
+    display: none;
+  }
+}
+
+/* ── before you share: prompts reach your whole computer ── */
+
+.warn {
+  padding: clamp(28px, 5vw, 56px);
+  border-radius: 28px;
+  background: var(--danger-bg);
+}
+.warn-icon {
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 20px;
+  color: var(--danger-ink);
+}
+.warn h2 {
+  max-width: 16em;
+}
+.warn-text {
+  max-width: 38em;
+  margin-top: 18px;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.55;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+
+/* ── the end: one more chance to get it ───────────── */
+
+.end {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.end h2 {
+  margin-top: 0;
+}
+.end-sub {
+  margin-top: 12px;
+  font-size: 17px;
+  color: var(--fg-2);
+}
+.end .hero-cta,
+.end .trust {
+  justify-content: center;
+}
+
+/* ── footer ───────────────────────────────────────── */
+
+.footer {
+  margin-top: 136px;
+  padding-block: 32px;
+}
+.footer-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-inline: -10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--r-btn);
+  color: var(--fg-2);
+}
+.footer-links a:hover {
+  background: var(--control);
+  color: var(--fg);
+}
+.footer-links svg {
+  width: auto;
+  height: 13px;
+}
+.footer-fine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 24px;
+  font: 400 12px/1.4 var(--mono);
+  color: var(--fg-3);
+}
+.footer-fine a {
+  color: var(--fg-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-top: 96px;
+  }
+  .footer {
+    margin-top: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

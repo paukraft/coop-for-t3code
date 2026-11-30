@@ -1,0 +1,92 @@
+/* ── first launch ─────────────────────────────────── */
+
+.scroll-body.welcome {
+  display: flex;
+  min-height: 100%;
+  padding: 28px 24px 20px;
+}
+
+.welcome-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.welcome-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 34px;
+  font-weight: 780;
+  font-stretch: 80%;
+  letter-spacing: -0.02em;
+}
+
+.welcome-brand .brand-for {
+  font-size: 17px;
+}
+
+.welcome-tagline {
+  font: 700 17px/1.2 var(--display);
+  font-stretch: 85%;
+  color: var(--fg);
+}
+
+.welcome-text {
+  color: var(--fg-2);
+  line-height: 1.5;
+  text-wrap: pretty;
+  margin-bottom: 14px;
+}
+
+.welcome-you {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.welcome-you .avatar {
+  --cut: var(--bg);
+  margin-bottom: -2px;
+}
+
+.welcome-you .field {
+  flex: 1;
+}
+
+.welcome-you .input {
+  height: 38px;
+  font-size: 14px;
+}
+
+.welcome-form > .btn {
+  margin-top: 10px;
+}
+
+/* ── settings ─────────────────────────────────────── */
+
+.you-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 12px 12px 14px;
+}
+
+.you-card .field {
+  flex: 1;
+}
+
+.t3-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 2px;
+}
+
+.quit {
+  align-self: center;
+  margin-top: 4px;
+}

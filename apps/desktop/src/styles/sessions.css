@@ -1,0 +1,661 @@
+/* ── home: sessions are the main thing ───────────── */
+
+.scroll-body.home {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scroll-body.home.is-empty {
+  min-height: 100%;
+}
+
+/* Friends from home: who is online, as faces, and a dot when someone needs you. */
+.friends-btn {
+  padding-left: 6px;
+  --faces-cut: var(--key);
+}
+
+.friends-btn:not(:has(.faces)) {
+  padding-left: 10px;
+}
+
+/* Someone there needs you: a plain dot after the word. */
+.attn {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+/* Faces overlapping, each cut out of what is behind it. */
+.faces {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.faces .avatar {
+  box-shadow: 0 0 0 2px var(--faces-cut, var(--surface));
+}
+
+.faces .avatar + .avatar {
+  margin-left: -7px;
+}
+
+.faces.is-xs .avatar + .avatar {
+  margin-left: -5px;
+}
+
+.faces-more {
+  margin-left: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--fg-3);
+}
+
+/* The name's button opens the session from anywhere on the card; its own buttons sit above. */
+.card-open {
+  display: flex;
+  min-width: 0;
+  text-align: left;
+}
+
+.card-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.card-open:focus-visible {
+  outline: none;
+}
+
+.card-open:focus-visible::after {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.running {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+li:has(> * > .card-open) .btn,
+li:has(> .card-open) .btn {
+  position: relative;
+  z-index: 1;
+}
+
+/* A running session: its clock in a tray, 6 px in so the corners stay concentric; then what it
+   is, who is in it and what they get. */
+.session-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px 6px 6px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.session-time {
+  flex: none;
+  align-self: stretch;
+  width: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 11px;
+  border-radius: calc(var(--r-card) - 6px);
+  background: var(--tray);
+}
+
+.session-clock {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.session-secs {
+  margin-left: -0.15em;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+  color: var(--p-you-ink);
+}
+
+.session-since {
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
+.session-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 0;
+}
+
+.session-name {
+  font-size: 16px;
+  line-height: 1.15;
+}
+
+.session-who {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+.session-who.is-nobody,
+.session-off {
+  flex: none;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.session-what {
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+.session-what .level {
+  color: var(--fg-3);
+}
+
+.live-status {
+  flex: none;
+  font-size: 12px;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+/* A session I host is live: the sign, in my colour. The dot breathes slowly, as presence does. */
+.live-sign {
+  color: var(--p-you-ink);
+  font-weight: 600;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  vertical-align: 0.1em;
+  border-radius: 50%;
+  background: var(--signal);
+  animation: live 3.2s ease-in-out infinite;
+}
+
+@keyframes live {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Ended sessions: one quiet panel, half a step off the page. */
+.earlier-label {
+  padding: 8px 4px 6px;
+  font: 600 12px/1.3 var(--ui);
+  color: var(--fg-3);
+}
+
+.earlier ul {
+  padding: 4px;
+  border-radius: var(--r-card);
+  background: var(--quiet);
+  --faces-cut: var(--quiet);
+  --cut: var(--quiet);
+}
+
+.earlier-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 6px 0 10px;
+  border-radius: 12px;
+}
+
+.earlier-row:hover {
+  background: var(--surface);
+  --faces-cut: var(--surface);
+  --cut: var(--surface);
+}
+
+.earlier-name {
+  font-size: 14px;
+  color: var(--fg-2);
+}
+
+.earlier-row .card-open {
+  flex: 0 1 auto;
+}
+
+.earlier-row .session-who {
+  flex: 0 2 auto;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.earlier-row .btn-flat {
+  color: var(--fg-2);
+}
+
+.earlier-row:hover .btn-flat {
+  color: var(--fg);
+}
+
+/* No sessions yet: the lobby, and one obvious way in. */
+.first-session {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 24px 28px;
+  text-align: center;
+}
+
+.first-session .lobby {
+  padding-bottom: 8px;
+}
+
+.first-session .seat .avatar {
+  --cut: var(--bg);
+}
+
+/* The two ways in: start one, or join someone's. */
+.ways-in {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.first-session .ways-in {
+  width: 100%;
+  max-width: 300px;
+  padding-top: 6px;
+}
+
+/* Someone asking to join: their face, who and what, Accept. */
+.knocks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.knock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 8px 8px 10px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.knock-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.knock-text {
+  font-size: 13px;
+}
+
+.knock-text b {
+  font-weight: 600;
+}
+
+.knock-note {
+  margin-top: 1px;
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+.knock-note .mono {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--fg);
+}
+
+/* My own request to join someone, while I look elsewhere. */
+.joining-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px 8px 10px;
+  border-radius: var(--r-card);
+  background: var(--tray);
+  font-size: 13px;
+  text-align: left;
+  color: var(--fg);
+}
+
+.joining-row:hover {
+  background: var(--control);
+}
+
+.joining-text {
+  flex: 1;
+}
+
+.joining-text b {
+  font-weight: 600;
+}
+
+.joining-row > .icon {
+  color: var(--fg-3);
+}
+
+.joining-row > .live-dot {
+  margin: 0;
+}
+
+/* ── a session ────────────────────────────────────── */
+
+/* The name is the title, and editable in place. */
+.title-input {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  margin-left: -6px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-size: 18px;
+  color: var(--fg);
+  text-overflow: ellipsis;
+}
+
+.title-input::placeholder {
+  color: var(--fg);
+  opacity: 1;
+}
+
+.title-input:hover {
+  background: var(--control);
+}
+
+/* Editing: the same quiet tone as hover; the title sits in a truncating heading that would clip a ring. */
+.title-input:focus-visible {
+  outline: none;
+  background: var(--control);
+}
+
+/* Who it is for: friends as chips, in their colour once picked. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Who is in a session: a row each, then the friends to add. */
+.people {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.people-in {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 -4px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 4px 4px 6px;
+  border-radius: 12px;
+}
+
+.person:hover {
+  background: var(--tray);
+  --cut: var(--tray);
+}
+
+.person-id {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.person-name {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.person .link-line,
+.person-note {
+  font-size: 11.5px;
+  color: var(--fg-3);
+}
+
+.person .btn-flat {
+  color: var(--fg-2);
+  background: transparent;
+}
+
+.person:hover .btn-flat {
+  background: var(--control);
+}
+
+.person .btn-flat:hover {
+  color: var(--fg);
+}
+
+.people-empty {
+  padding: 2px 2px 4px;
+  font-size: 12.5px;
+  color: var(--fg-2);
+}
+
+.people-add {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.people-add-label {
+  padding: 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-3);
+}
+
+.chip.is-friend > .icon {
+  color: var(--fg-3);
+}
+
+.chip.is-invite {
+  padding-left: 10px;
+}
+
+.chip.is-friend {
+  background: var(--tray);
+  box-shadow: none;
+  --cut: var(--tray);
+}
+
+.chip.is-friend:hover {
+  color: var(--fg);
+  background: var(--control);
+  --cut: var(--control);
+}
+
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 28px;
+  padding: 0 10px 0 6px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--fg-2);
+  background: var(--key);
+  box-shadow: inset 0 1px 0 var(--key-top), inset 0 -2px 0 var(--key-lip), 0 0 0 1px var(--line);
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.chip .avatar {
+  --cut: var(--key);
+}
+
+.chip[aria-pressed="true"] {
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1.5px var(--fc);
+}
+
+.chip[aria-pressed="true"] > .icon {
+  color: var(--fc-ink);
+}
+
+.chip.is-new {
+  padding-left: 10px;
+  color: var(--fg-2);
+  background: var(--tray);
+  box-shadow: none;
+}
+
+.chip.is-new:hover {
+  color: var(--fg);
+  background: var(--control);
+}
+
+.session-foot {
+  padding-right: 10px;
+  color: var(--fg-2);
+}
+
+/* ── a share: what, how much, dev servers, Advanced ─── */
+
+.share {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.share-first {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chip.is-project {
+  padding: 0 2px 0 9px;
+  color: var(--fg);
+  font-family: var(--display);
+  font-stretch: 85%;
+  font-size: 13.5px;
+}
+
+.chip.is-project > .icon {
+  color: var(--fg-3);
+}
+
+.chip-remove {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: var(--fg-3);
+}
+
+.chip-remove:hover {
+  color: var(--fg);
+  background: var(--control);
+}
+
+/* The project search opens across the whole card, under the chips. */
+.chips-picker:has(.picker) {
+  flex-basis: 100%;
+}
+
+.chip.is-project.is-all > .icon {
+  color: var(--p-you-ink);
+}
+
+.chips-note {
+  align-self: center;
+}
+
+.share-level {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 0 4px;
+}
+
+.share-level > .hint,
+.share-level > .opt-hint {
+  margin: 0 2px;
+}
+
+.share > .opt {
+  padding-top: 4px;
+}
+
+.pick-option.is-all > .icon {
+  color: var(--p-you-ink);
+}
+
+.per-project {
+  margin-top: 10px;
+}
+
+.per-project > .advanced-title {
+  padding: 0 2px 2px;
+  color: var(--fg-2);
+}
+
+.per-project > .pick-trigger {
+  margin-top: 6px;
+}
+
+/* ── a friend: the switches, their sessions ───────── */
+
+.toggle-card {
+  padding: 6px 12px;
+}
+
+.in-session {
+  padding: 0 2px 6px;
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+.ask {
+  flex-basis: 100%;
+  margin: 2px 0 4px;
+}
+
+.card > .ask-open {
+  margin-top: 8px;
+}

@@ -1,0 +1,276 @@
+/* The popover: a top bar, one scrolling body, and a footer. */
+
+.app {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.screen,
+.detail {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.detail {
+  flex: 1;
+}
+
+/* Views slide in from the side they come from; reduced motion leaves only the fade. */
+.screen.is-forward {
+  animation: screen-in-forward var(--t-med) var(--ease-out);
+}
+
+.screen.is-back {
+  animation: screen-in-back var(--t-med) var(--ease-out);
+}
+
+@keyframes screen-in-forward {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+
+@keyframes screen-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+
+.tab-panel {
+  animation: fade-in var(--t-med) var(--ease-out);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── top bar ──────────────────────────────────────── */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  height: 52px;
+  padding: 0 12px 0 16px;
+}
+
+.topbar.is-sub {
+  height: 56px;
+  padding: 0 12px 0 8px;
+  gap: 8px;
+}
+
+.topbar.is-sub > .avatar {
+  margin: 0 4px 0 2px;
+  --cut: var(--bg);
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 760;
+  font-stretch: 80%;
+  letter-spacing: -0.01em;
+}
+
+.wordmark .brand-for {
+  font-size: 12.5px;
+}
+
+.topbar-id {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.topbar-title {
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+.topbar-meta {
+  display: flex;
+  min-width: 0;
+}
+
+/* ── scrolling body with edge fades ───────────────── */
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  --fade-top: 0px;
+  --fade-bottom: 0px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+}
+
+.scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll[data-more-above] {
+  --fade-top: 14px;
+}
+
+.scroll[data-more-below] {
+  --fade-bottom: 36px;
+}
+
+.scroll-body {
+  padding: 0 12px 14px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── footer ───────────────────────────────────────── */
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 42px;
+  padding: 0 8px 0 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+.footer.is-note {
+  gap: 7px;
+  color: var(--fg-3);
+}
+
+.t3-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--fg-2);
+}
+
+.t3-status .icon,
+.t3-status .spinner {
+  color: var(--fg);
+}
+
+/* The words stay whole; a long version (nightly builds) is what gives way. */
+.t3-status > .truncate {
+  flex: none;
+}
+
+.t3-version {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-3);
+}
+
+/* ── loading / failed to start ────────────────────── */
+
+.screen.is-center {
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 32px;
+  text-align: center;
+}
+
+.center-title {
+  font-size: 20px;
+}
+
+.center-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg-2);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.is-loading .mark {
+  animation: hop 1.4s var(--ease-out) infinite;
+}
+
+@keyframes hop {
+  30% {
+    transform: translateY(-4px);
+  }
+  55% {
+    transform: none;
+  }
+}
+
+.loading-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 4px;
+  color: var(--fg-2);
+  font-size: 12.5px;
+}
+
+/* ── toast ────────────────────────────────────────── */
+
+.toast {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 52px;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 6px 9px 12px;
+  border-radius: 12px;
+  background: var(--key);
+  box-shadow: inset 0 1px 0 var(--key-top), inset 0 -2px 0 var(--key-lip), var(--shadow-pop);
+  font-size: 12.5px;
+  line-height: 1.4;
+  animation: toast-in 260ms var(--ease-spring);
+}
+
+.toast > .icon {
+  margin-top: 2px;
+  color: var(--fg-2);
+}
+
+.toast-text {
+  flex: 1;
+  min-width: 0;
+  padding-top: 1px;
+  overflow-wrap: anywhere;
+}
+
+.toast .btn-icon {
+  margin: -3px 0;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "format": 1,
+  "displayName": "Pau",
+  "friends": {
+    "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394": {
+      "name": "Max",
+      "addedAt": "2026-11-30T12:00:00Z",
+      "share": {
+        "paused": true,
+        "projects": {
+          "p1": {
+            "preset": "readOnly",
+            "organize": "off",
+            "files": false,
+            "git": "off",
+            "chats": {
+              "type": "all"
+            }
+          },
+          "p2": {
+            "preset": "reply",
+            "organize": "tidy",
+            "files": true,
+            "git": "local",
+            "chats": {
+              "type": "selected",
+              "threadIds": [
+                "t1"
+              ]
+            }
+          },
+          "p3": {
+            "preset": "replyAndNewChats",
+            "organize": "tidyAndDelete",
+            "files": true,
+            "git": "localAndPush",
+            "chats": {
+              "type": "selected",
+              "threadIds": []
+            }
+          }
+        },
+        "allProjects": {
+          "preset": "readOnly",
+          "organize": "off",
+          "files": false,
+          "git": "off"
+        },
+        "requireApproval": true,
+        "terminal": "control",
+        "shareDevServers": true,
+        "extraPorts": [
+          7777
+        ],
+        "excludedPorts": [
+          5173
+        ]
+      },
+      "createdThreads": {
+        "p1": [
+          "t2"
+        ]
+      },
+      "guest": {
+        "port": 41000,
+        "clientTokens": [
+          {
+            "tokenSha256": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+            "issuedAt": "2026-11-30T12:00:00Z"
+          }
+        ],
+        "deadCredential": true,
+        "pairing": {
+          "codeSha256": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+          "expiresAt": "2026-11-30T12:00:00Z"
+        },
+        "pairingOffered": true,
+        "autoOpenPorts": true,
+        "agentLink": {
+          "status": {
+            "state": "failed",
+            "reason": "offline"
+          },
+          "attempt": "a1",
+          "pairing": {
+            "codeSha256": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+            "expiresAt": "2026-11-30T12:00:00Z"
+          },
+          "token": {
+            "tokenSha256": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+            "issuedAt": "2026-11-30T12:00:00Z"
+          },
+          "held": true
+        },
+        "hidden": true
+      },
+      "removedByPeer": true,
+      "hiddenByPeer": true
+    },
+    "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c": {
+      "name": "Max",
+      "addedAt": "2026-11-30T12:00:00Z",
+      "share": {
+        "paused": true,
+        "projects": {
+          "p1": {
+            "preset": "readOnly",
+            "organize": "off",
+            "files": false,
+            "git": "off",
+            "chats": {
+              "type": "all"
+            }
+          },
+          "p2": {
+            "preset": "reply",
+            "organize": "tidy",
+            "files": true,
+            "git": "local",
+            "chats": {
+              "type": "selected",
+              "threadIds": [
+                "t1"
+              ]
+            }
+          },
+          "p3": {
+            "preset": "replyAndNewChats",
+            "organize": "tidyAndDelete",
+            "files": true,
+            "git": "localAndPush",
+            "chats": {
+              "type": "selected",
+              "threadIds": []
+            }
+          }
+        },
+        "allProjects": {
+          "preset": "readOnly",
+          "organize": "off",
+          "files": false,
+          "git": "off"
+        },
+        "requireApproval": true,
+        "terminal": "off",
+        "shareDevServers": true,
+        "extraPorts": [
+          7777
+        ],
+        "excludedPorts": [
+          5173
+        ]
+      },
+      "createdThreads": {
+        "p1": [
+          "t2"
+        ]
+      },
+      "guest": {
+        "port": 41000,
+        "clientTokens": [
+          {
+            "tokenSha256": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+            "issuedAt": "2026-11-30T12:00:00Z"
+          }
+        ],
+        "deadCredential": true,
+        "pairing": {
+          "codeSha256": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+          "expiresAt": "2026-11-30T12:00:00Z"
+        },
+        "pairingOffered": true,
+        "autoOpenPorts": true,
+        "agentLink": {
+          "status": {
+            "state": "linked"
+          },
+          "attempt": "a1",
+          "pairing": {
+            "codeSha256": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+            "expiresAt": "2026-11-30T12:00:00Z"
+          },
+          "token": {
+            "tokenSha256": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+            "issuedAt": "2026-11-30T12:00:00Z"
+          },
+          "held": true
+        },
+        "hidden": true
+      },
+      "removedByPeer": true,
+      "hiddenByPeer": true
+    }
+  },
+  "invites": [
+    {
+      "id": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+      "createdAt": "2026-11-30T12:00:00Z",
+      "expiresAt": "2026-11-30T12:00:00Z",
+      "redeemedBy": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c"
+    },
+    {
+      "id": "CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg",
+      "createdAt": "2026-11-30T12:00:00Z",
+      "expiresAt": "2026-11-30T12:00:00Z",
+      "redeemedBy": null
+    }
+  ],
+  "relayUrl": "https://relay.example.com/",
+  "muteDevServerNotifications": true,
+  "sessions": {
+    "s1": {
+      "name": "Jam",
+      "createdAt": "2026-11-30T12:00:00Z",
+      "friends": [
+        "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c"
+      ],
+      "ready": [
+        "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c"
+      ],
+      "invited": [
+        "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394"
+      ],
+      "share": {
+        "projects": {
+          "p1": {
+            "preset": "readOnly",
+            "organize": "off",
+            "files": false,
+            "git": "off",
+            "chats": {
+              "type": "all"
+            }
+          },
+          "p2": {
+            "preset": "reply",
+            "organize": "tidy",
+            "files": true,
+            "git": "local",
+            "chats": {
+              "type": "selected",
+              "threadIds": [
+                "t1"
+              ]
+            }
+          },
+          "p3": {
+            "preset": "replyAndNewChats",
+            "organize": "tidyAndDelete",
+            "files": true,
+            "git": "localAndPush",
+            "chats": {
+              "type": "selected",
+              "threadIds": []
+            }
+          }
+        },
+        "allProjects": {
+          "preset": "readOnly",
+          "organize": "off",
+          "files": false,
+          "git": "off"
+        },
+        "requireApproval": true,
+        "terminal": "view",
+        "shareDevServers": true,
+        "extraPorts": [
+          7777
+        ],
+        "excludedPorts": [
+          5173
+        ]
+      },
+      "secret": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+      "code": "2Z2F-Z03B"
+    }
+  },
+  "hostLabels": {
+    "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c": "max"
+  },
+  "removedGuests": {
+    "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c": {
+      "port": 41001,
+      "clientTokens": [
+        {
+          "tokenSha256": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+          "issuedAt": "2026-11-30T12:00:00Z"
+        }
+      ]
+    }
+  }
+}

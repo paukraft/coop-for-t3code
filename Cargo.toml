@@ -1,0 +1,32 @@
+[workspace]
+resolver = "3"
+members = [
+    "packages/core",
+    "packages/policy",
+    "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+# The one version: the app, its bundles, what friends are told and the update check all read it.
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+# A panic judging one friend's request must fail that request, not quit the tray app.
+panic = "unwind"
+strip = true
+
+[profile.dev.package."*"]
+debug = false
+
+# A short invite code's key derivation is deliberately slow; unoptimised it would take seconds.
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3

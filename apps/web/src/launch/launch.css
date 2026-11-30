@@ -1,0 +1,451 @@
+/* The launch video's frame. Launch.tsx moves everything, from the time alone: no transitions here. */
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+}
+.launch {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* ── each person's half, in a colour of their face ─── */
+
+.half {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 640px;
+  height: 720px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--wall) 45%, var(--bg));
+}
+.half.is-friend {
+  --wall: var(--p-lilac);
+}
+.half.is-you {
+  --wall: var(--p-aqua);
+  left: 640px;
+}
+/* behind the cards for the code */
+.dim {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: rgb(20 18 30 / 0.5);
+}
+
+/* ── the headline ──────────────────────────────────── */
+
+.headline {
+  position: absolute;
+  inset: 290px 0 auto;
+  text-align: center;
+}
+.headline h1 {
+  max-width: none;
+  font-size: 138px;
+  white-space: nowrap;
+}
+.headline-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 52px;
+  font-size: 44px;
+  line-height: 1;
+}
+
+.caption {
+  position: absolute;
+  inset: 26px 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: 0.24em;
+  font-size: 68px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* ── the faces ─────────────────────────────────────── */
+
+.face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 50% 100%;
+}
+.face {
+  width: 78px;
+}
+.face .avatar {
+  display: block;
+  --s: 78px;
+  width: 78px;
+  height: 78px;
+  border-radius: 25px;
+}
+.face .avatar-eyes {
+  transition: none;
+}
+.name {
+  position: absolute;
+  z-index: 9;
+  color: var(--fg);
+  font-size: 30px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.name.is-you {
+  transform: translateX(-100%);
+}
+
+/* ── T3 Code, large enough to read in a feed ───────── */
+
+.window {
+  position: absolute;
+  width: 908px;
+  height: 508px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--shadow-pop);
+  transform-origin: 0 0;
+}
+.window .t3 {
+  --zoom: 1.1;
+  height: 100%;
+}
+.half.is-friend .window {
+  background: #161616;
+}
+
+/* ── the code: Co-op's keycaps and button, large ───── */
+
+.join {
+  position: absolute;
+  height: 204px;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 30px 60px -24px rgb(20 18 30 / 0.5);
+}
+.join-head {
+  position: absolute;
+  top: 30px;
+  left: 34px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 32px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.join-button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  height: 58px;
+  border-radius: 14px;
+  background: var(--control);
+  color: var(--fg-3);
+  font: 600 25px/1 var(--ui);
+}
+.join-button.is-live {
+  background: var(--signal);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -4px 0 var(--signal-lip);
+  color: var(--on-signal);
+}
+.slot,
+.cap {
+  position: absolute;
+  width: 54px;
+  height: 74px;
+  border-radius: 14px;
+}
+.slot {
+  background: var(--tray);
+}
+.cap {
+  display: grid;
+  place-items: center;
+  padding-bottom: 5px;
+  background: var(--key);
+  box-shadow: inset 0 1px 0 var(--key-top), inset 0 -5px 0 var(--key-lip), 0 0 0 1px var(--line-2);
+  font: 600 38px/1 var(--mono);
+}
+.cap.is-crossing {
+  top: 0;
+  left: 0;
+  z-index: 8;
+}
+
+/* ── the dev server: terminal, tunnel, browser ─────── */
+
+.app-window {
+  position: absolute;
+  overflow: hidden;
+  height: 303px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 30px 60px -24px rgb(20 18 30 / 0.55);
+}
+.app-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 40px;
+  padding: 0 14px;
+  background: var(--control);
+  color: var(--fg-2);
+  font-size: 16px;
+}
+.browser-at {
+  padding: 4px 14px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.is-terminal {
+  background: #17161b;
+  color: #f5f2ec;
+}
+.is-terminal .app-bar {
+  background: #2a2930;
+  color: #b4b0a9;
+}
+.term-lines {
+  display: grid;
+  gap: 12px;
+  padding: 20px 22px;
+  font-size: 21px;
+  line-height: 1.3;
+  white-space: pre;
+}
+.term-path {
+  color: #9a968f;
+}
+.term-ready {
+  color: #5fd38d;
+}
+.term-caret {
+  display: inline-block;
+  width: 11px;
+  height: 22px;
+  vertical-align: -4px;
+  background: currentColor;
+}
+.browser-page {
+  position: relative;
+  height: 263px;
+}
+.browser-game {
+  position: absolute;
+  inset: 0;
+}
+.boss {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.refused {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  color: var(--fg-3);
+  font-size: 22px;
+  text-align: center;
+}
+.refused .display {
+  color: var(--fg-2);
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+/* from under the terminal to under the browser */
+.tunnel-run {
+  position: absolute;
+  top: 312px;
+  height: 92px;
+  overflow: hidden;
+  box-shadow: inset 0 14px 0 var(--signal), inset 0 -14px 0 var(--signal-lip);
+  /* chevrons the way it flows */
+  background: #ffe3a6
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' fill='none' stroke='%23ffb31f' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7l11 11-11 11'/%3E%3C/svg%3E")
+    0 50% / 36px 36px repeat-x;
+}
+.tunnel-name {
+  position: absolute;
+  top: 272px;
+  font-size: 25px;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+.tunnel-file {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  border-radius: 10px;
+  background: #1d1c21;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* your prompt, and what your friend's agent does about it */
+.asked {
+  position: absolute;
+  top: 536px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 84px;
+  padding: 0 18px 0 22px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 24px 48px -22px rgb(20 18 30 / 0.5);
+  color: var(--fg);
+  font-size: 25px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.asked-text {
+  flex: 1;
+}
+.asked svg {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.asked-send {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #1d4ed8;
+  color: #fff;
+}
+.asked-send[data-sent] {
+  background: var(--control);
+  color: var(--fg-3);
+}
+.asked.is-agent {
+  background: #17161b;
+  color: #f5f2ec;
+}
+
+/* ── what to look at ───────────────────────────────── */
+
+.mark {
+  --mark: #ff3b30;
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+.mark svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mark-box {
+  position: absolute;
+  border: 5px solid var(--mark);
+  border-radius: 14px;
+}
+.mark-ink {
+  stroke: var(--mark);
+  stroke-width: 8px;
+}
+.mark-halo {
+  stroke: #fff;
+  stroke-width: 15px;
+}
+
+/* ── peer to peer: the site's laptops; the faces stand on them, so no names ── */
+
+.direct {
+  position: absolute;
+  inset: 130px 0 auto;
+}
+.direct .duo {
+  margin-top: 0;
+}
+.direct .duo-who {
+  display: none;
+}
+
+/* ── signed ────────────────────────────────────────── */
+
+.signed {
+  position: absolute;
+  inset: 310px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.signed-logo {
+  position: fixed;
+  transform: translate(-50%, -50%);
+}
+.signed-name {
+  font-size: 116px;
+  line-height: 1;
+}
+.signed-line {
+  margin-top: 12px;
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--fg-2);
+}
+.signed-url {
+  margin-top: 26px;
+  padding: 12px 20px 14px;
+  border-radius: 12px;
+  background: var(--signal);
+  box-shadow: inset 0 -3px 0 var(--signal-lip);
+  color: var(--on-signal);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.signed-free {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  font-size: 18px;
+  color: var(--fg-3);
+}
+.signed-free svg {
+  width: auto;
+  height: 18px;
+}
+.signed-note {
+  position: absolute;
+  bottom: 14px;
+  font-size: 14px;
+  color: var(--fg-3);
+}

@@ -1,0 +1,153 @@
+/* Co-op design tokens: every colour, type face, radius and timing lives here.
+   Rules: people get colour, nothing else does. Marigold means you. Red only marks what can run
+   code on this computer. */
+
+:root {
+  color-scheme: dark;
+
+  /* surfaces */
+  --bg: #1c1b20;
+  --surface: #25242a;
+  --control: #2e2d34;
+  --key: #2e2d34;
+  --well: #17161b;
+  --line: rgb(255 255 255 / 0.07);
+  --line-2: rgb(255 255 255 / 0.12);
+  --scrim: rgb(0 0 0 / 0.18);
+
+  /* text */
+  --fg: #f5f2ec;
+  --fg-2: #b4b0a9;
+  --fg-3: #9a968f;
+
+  /* you */
+  --signal: #ffb31f;
+  --signal-lip: #c9840a;
+  --on-signal: #261a00;
+  --focus: #ffb31f;
+
+  /* can run code on this computer */
+  --danger: #ff6d5f;
+  --danger-ink: #ffb3aa;
+  --danger-bg: rgb(255 109 95 / 0.1);
+  --danger-line: rgb(255 109 95 / 0.32);
+  --danger-lip: #b8443a;
+  --on-danger: #2b0a06;
+
+  /* keycaps: a lit top edge and a darker 2–3 px bottom edge */
+  --key-top: rgb(255 255 255 / 0.06);
+  --key-lip: rgb(0 0 0 / 0.45);
+  --shadow-pop: 0 0 0 1px var(--line-2), 0 16px 40px -12px rgb(0 0 0 / 0.7);
+
+  /* people: one colour per friend (fill) and its text-safe ink */
+  --avatar-ink: #1a1917;
+  --p-mint: #3fd4a9;
+  --p-sky: #63a9ff;
+  --p-lilac: #c99cff;
+  --p-rose: #ff8ac2;
+  --p-lime: #a3dd5c;
+  --p-aqua: #47cfe6;
+  --p-indigo: #8e94ff;
+  --p-fuchsia: #ee82e4;
+  --p-sand: #d8c5a0;
+  --p-mint-ink: var(--p-mint);
+  --p-sky-ink: var(--p-sky);
+  --p-lilac-ink: var(--p-lilac);
+  --p-rose-ink: var(--p-rose);
+  --p-lime-ink: var(--p-lime);
+  --p-aqua-ink: var(--p-aqua);
+  --p-indigo-ink: var(--p-indigo);
+  --p-fuchsia-ink: var(--p-fuchsia);
+  --p-sand-ink: var(--p-sand);
+  --p-you-ink: var(--signal);
+
+  /* a recessed tray inside a card, one small step from it: groups by tone, never by a line */
+  --tray: color-mix(in oklab, var(--surface), var(--well) 62%);
+  /* a quiet panel on the page, half a step toward a card */
+  --quiet: color-mix(in oklab, var(--bg), var(--surface) 38%);
+
+  /* type */
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --ui: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --display-wdth: 82%;
+
+  /* shape */
+  --r-card: 16px;
+  --r-tray: 11px;
+  --r-btn: 8px;
+  --r-avatar: 12px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --t-fast: 120ms;
+  --t-med: 200ms;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+
+    --bg: #f4f4f1;
+    --surface: #ffffff;
+    --control: #ebebe7;
+    --key: #ffffff;
+    --well: #efefeb;
+    --line: rgb(20 18 30 / 0.08);
+    --line-2: rgb(20 18 30 / 0.14);
+    --scrim: rgb(20 18 30 / 0.04);
+
+    --fg: #1d1c21;
+    --fg-2: #57555d;
+    --fg-3: #6b6971;
+
+    --signal-lip: #d48d0e;
+    --focus: #a86400;
+
+    --danger: #d6392b;
+    --danger-ink: #b42a1e;
+    --danger-bg: rgb(214 57 43 / 0.07);
+    --danger-line: rgb(214 57 43 / 0.3);
+    --danger-lip: #9e2418;
+    --on-danger: #ffffff;
+
+    --key-top: rgb(255 255 255 / 0.9);
+    --key-lip: rgb(20 18 30 / 0.16);
+    --shadow-pop: 0 0 0 1px var(--line-2), 0 16px 40px -16px rgb(20 18 30 / 0.3);
+
+    --p-mint: #14b088;
+    --p-sky: #3c8cf0;
+    --p-lilac: #a978ec;
+    --p-rose: #e0559c;
+    --p-lime: #6aa82a;
+    --p-aqua: #1aa6c0;
+    --p-indigo: #6a70f0;
+    --p-fuchsia: #cf4fc2;
+    --p-sand: #b8a27a;
+    --p-mint-ink: #0e795e;
+    --p-sky-ink: #1067d4;
+    --p-lilac-ink: #8742e4;
+    --p-rose-ink: #c72477;
+    --p-lime-ink: #4b771e;
+    --p-aqua-ink: #127588;
+    --p-indigo-ink: #5158ed;
+    --p-fuchsia-ink: #a12a96;
+    --p-sand-ink: #7a6542;
+    --p-you-ink: #926000;
+
+    --tray: color-mix(in oklab, var(--surface), var(--bg) 85%);
+    --quiet: color-mix(in oklab, var(--bg), var(--surface) 55%);
+  }
+}
+
+/* A person's colour, set once on whatever belongs to them: --fc fills, --fc-ink is text. */
+.tone-mint { --fc: var(--p-mint); --fc-ink: var(--p-mint-ink); }
+.tone-sky { --fc: var(--p-sky); --fc-ink: var(--p-sky-ink); }
+.tone-lilac { --fc: var(--p-lilac); --fc-ink: var(--p-lilac-ink); }
+.tone-rose { --fc: var(--p-rose); --fc-ink: var(--p-rose-ink); }
+.tone-lime { --fc: var(--p-lime); --fc-ink: var(--p-lime-ink); }
+.tone-aqua { --fc: var(--p-aqua); --fc-ink: var(--p-aqua-ink); }
+.tone-indigo { --fc: var(--p-indigo); --fc-ink: var(--p-indigo-ink); }
+.tone-fuchsia { --fc: var(--p-fuchsia); --fc-ink: var(--p-fuchsia-ink); }
+.tone-sand { --fc: var(--p-sand); --fc-ink: var(--p-sand-ink); }

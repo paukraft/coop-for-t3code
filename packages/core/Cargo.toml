@@ -1,0 +1,46 @@
+[package]
+name = "coop-core"
+version.workspace = true
+description = "Co-op for T3 Code core: iroh transport, wire protocol, pairing, control, tunnels, T3 Code integration."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+coop-policy = { path = "../policy" }
+iroh = { version = "1.4", default-features = false, features = ["tls-ring", "portmapper"] }
+iroh-mdns-address-lookup = "0.6"
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", features = ["ws"] }
+tokio-tungstenite = "0.26"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream"] }
+futures-util = "0.3"
+bytes = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+semver = "1"
+anyhow = "1"
+thiserror = "2"
+tracing = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+url = "2"
+dirs = "6"
+sha2 = "0.10"
+base64 = "0.22"
+rand = "0.8"
+subtle = "2"
+# Friends' and projects' names as `*.localhost` labels (`hostname`): "Jörg" reads `jorg`.
+deunicode = "1"
+# Cleaning peer-supplied names: dropping format and separator characters by category.
+unicode-general-category = "1"
+# Short invite codes: the slow, memory-hard derivation of the meeting key (see `meet`).
+argon2 = { version = "0.5", default-features = false, features = ["alloc"] }
+# The host's dev-server discovery: listening sockets with their process, and processes'
+# parents and working directories (same-user processes, no elevation, macOS/Linux/Windows).
+listeners = "0.6"
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+
+[dev-dependencies]
+coop-policy = { path = "../policy", features = ["test-support"] }
+dunce = "1"
+tempfile = "3"

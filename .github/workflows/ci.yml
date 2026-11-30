@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  # Branches get checked through their pull request; main after merging.
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Linux system dependencies (Tauri)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
+
+      - uses: oven-sh/setup-bun@v2
+      # Vite 8 needs Node 20.19+ or 22.12+.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+
+      - run: bun install --frozen-lockfile
+      # Also what the Tauri crate embeds, so it comes before cargo.
+      - run: bun run build
+        working-directory: apps/desktop
+      # The site imports the desktop app's components, so a desktop change can break it. Its build
+      # also rewrites vercel.json, which Vercel reads from the repo: a diff means it wasn't committed.
+      - name: Website
+        if: runner.os == 'Linux'
+        working-directory: apps/web
+        run: |
+          bun run build
+          git diff --exit-code vercel.json
+
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace --no-fail-fast

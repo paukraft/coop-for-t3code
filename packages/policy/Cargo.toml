@@ -1,0 +1,20 @@
+[package]
+name = "coop-policy"
+version.workspace = true
+description = "Co-op for T3 Code host policy engine: decides and rewrites what a friend's T3 Code client may see and do."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dunce = "1"
+sha2 = "0.10"
+
+[features]
+# The test helpers ([`test_support`]), for other crates' tests.
+test-support = []
+
+[dev-dependencies]
+tempfile = "3"

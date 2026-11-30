@@ -1,0 +1,403 @@
+/* ── the lobby: you, a dotted line, player 2's seat ─── */
+
+.lobby {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+}
+
+.seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 72px;
+}
+
+.empty .seat .avatar {
+  --cut: var(--bg);
+}
+
+.seat-name {
+  max-width: 100%;
+  font-size: 13px;
+  font-stretch: 85%;
+}
+
+.lobby-line {
+  width: 72px;
+  height: 4px;
+  margin-top: 24px;
+  fill: none;
+  stroke: var(--fg-3);
+  stroke-width: 2;
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
+}
+
+/* Waiting: the line flows toward the empty seat. */
+.lobby.is-waiting .lobby-line {
+  animation: flow 1s linear infinite;
+}
+
+.lobby.is-waiting .avatar.is-empty {
+  animation: blink 2.4s ease-in-out infinite;
+}
+
+.lobby.is-joined .lobby-line {
+  stroke: var(--fg-2);
+  stroke-dasharray: none;
+}
+
+.lobby.is-joined .seat:last-child {
+  animation: join 420ms var(--ease-spring);
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -7;
+  }
+}
+
+@keyframes join {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+/* ── the invite card ──────────────────────────────── */
+
+.invite-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px 12px;
+}
+
+.invite-card .lobby {
+  padding-bottom: 16px;
+}
+
+.invite-card > .lede {
+  text-align: center;
+  font-size: 13px;
+}
+
+.code {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin: 14px 0 16px;
+}
+
+.code span,
+.code-input {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 48px;
+  padding-bottom: 3px;
+  border-radius: 9px;
+  font: 600 24px/1 var(--mono);
+  background: var(--key);
+  box-shadow: inset 0 1px 0 var(--key-top), inset 0 -3px 0 var(--key-lip), 0 0 0 1px var(--line-2);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.code i {
+  width: 10px;
+  height: 3px;
+  margin: 0 3px;
+  border-radius: 2px;
+  background: var(--fg-3);
+}
+
+/* A session's code is a button: a click copies it. */
+button.code {
+  width: 100%;
+  border-radius: 12px;
+}
+
+button.code:hover span {
+  background: var(--control);
+}
+
+button.code:active span {
+  transform: translateY(1px);
+}
+
+/* Not findable while the session is ended: the keys go flat. */
+.code.is-off span {
+  color: var(--fg-3);
+  background: var(--tray);
+  box-shadow: none;
+}
+
+/* A code that can't be used anymore: the keys go flat and faint. */
+.code.is-dead span {
+  color: var(--fg-3);
+  background: var(--tray);
+  box-shadow: none;
+  text-decoration: line-through;
+  text-decoration-color: var(--fg-3);
+}
+
+.code-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.code-status {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--fg-2);
+}
+
+.code-status > .icon,
+.code-status > .spinner {
+  color: var(--fg-2);
+}
+
+.code-status.is-problem {
+  color: var(--fg);
+}
+
+.expiry-ring {
+  flex: none;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke: var(--line-2);
+}
+
+.expiry-left {
+  stroke: var(--signal);
+}
+
+.link-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.invite-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.invite-end-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.earlier {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 12px;
+}
+
+.earlier li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  color: var(--fg-3);
+}
+
+/* ── got a code ───────────────────────────────────── */
+
+form.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Entering a code is all the view is for: it sits in the middle, a little above. */
+.scroll-body.is-centered {
+  min-height: 100%;
+  justify-content: center;
+  padding-bottom: 56px;
+}
+
+.accept {
+  gap: 12px;
+  padding: 16px 12px 12px;
+}
+
+.accept .lede {
+  padding: 0 8px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--fg-2);
+}
+
+/* The code as keys while it is typed, each its own field. */
+.code.is-slots {
+  margin: 0;
+}
+
+.code-input {
+  padding: 0 0 3px;
+  border: 0;
+  color: var(--fg);
+  text-align: center;
+  text-transform: uppercase;
+  caret-color: transparent;
+  cursor: pointer;
+}
+
+.code-input::selection {
+  background: transparent;
+}
+
+.code-input[value=""] {
+  background: var(--tray);
+  box-shadow: none;
+}
+
+.code-input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+
+.code-input[aria-invalid="true"] {
+  color: var(--fg-2);
+}
+
+/* A link instead: one quiet line where the keys were. */
+.code-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 8px 0 14px;
+  border-radius: 12px;
+  background: var(--tray);
+  color: var(--fg-2);
+}
+
+.code-link .mono {
+  font-size: 12px;
+  color: var(--fg);
+}
+
+.enter-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+}
+
+.code-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 32px;
+}
+
+/* ── a session's code ─────────────────────────────── */
+
+.session-code {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px 12px;
+}
+
+.session-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.session-code-head .card-title {
+  padding-bottom: 0;
+}
+
+.session-code .code {
+  margin: 10px 0 8px;
+}
+
+.session-code .code-status {
+  justify-content: center;
+  padding-bottom: 10px;
+  text-align: center;
+}
+
+.code-copy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.session-code .notice {
+  margin-top: 10px;
+}
+
+/* ── joining someone's session ────────────────────── */
+
+.join-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 16px 16px;
+  text-align: center;
+}
+
+.join-card .lobby {
+  padding-bottom: 10px;
+}
+
+.join-title {
+  font-size: 18px;
+}
+
+.join-card > .lede {
+  max-width: 280px;
+  font-size: 13px;
+}
+
+/* My check number: big enough to read out. */
+.check-number {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  border-radius: var(--r-tray);
+  background: var(--tray);
+}
+
+.check-digits {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  margin-right: -0.25em;
+}
+
+.check-number .hint {
+  max-width: 260px;
+}
+
+.join-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+}

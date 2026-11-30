@@ -1,0 +1,11 @@
+{
+  "name": "coop-for-t3code",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:desktop": "bun --filter @coop-for-t3code/desktop tauri build"
+  }
+}

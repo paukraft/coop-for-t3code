@@ -1,0 +1,496 @@
+/* ── a friend's view: header switch, sharing sheet, what they share ─── */
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: opacity var(--t-med) var(--ease-out);
+}
+
+.sheet.is-paused {
+  opacity: 0.5;
+}
+
+/* ── one project, setting by setting (under Advanced) ─── */
+
+.project {
+  margin-top: 6px;
+  padding: 2px 6px 4px;
+  border-radius: 10px;
+  background: var(--tray);
+}
+
+.project-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 2px;
+}
+
+.project-head > .icon {
+  color: var(--fg-3);
+}
+
+.project-name {
+  min-width: 0;
+  font-size: 14px;
+  font-stretch: 85%;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* chats: all, or picked */
+.chats {
+  margin-top: 6px;
+}
+
+.threads-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin: 0 0 6px 16px;
+}
+
+.threads-find {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  margin: 2px 0 4px;
+}
+
+.threads-find .search {
+  flex: 1;
+}
+
+/* A project can have dozens of chats: the list stays about eight rows tall and scrolls. */
+.threads-box > .scroll {
+  flex: none;
+  align-self: stretch;
+  max-height: 236px;
+}
+
+.threads-box > .scroll[data-more-below] {
+  --fade-bottom: 28px;
+}
+
+.scroll-body.threads-scroll {
+  padding: 0;
+}
+
+.threads .check .truncate {
+  flex: 1;
+}
+
+.threads mark {
+  color: var(--p-you-ink);
+}
+
+.threads-box > .hint {
+  padding: 4px 6px;
+}
+
+/* Advanced: closed, one line saying what is in it */
+.advanced {
+  margin-top: 2px;
+}
+
+.advanced-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: calc(100% + 8px);
+  height: 34px;
+  margin: 0 -4px;
+  padding: 0 6px;
+  border-radius: 8px;
+  color: var(--fg-2);
+  text-align: left;
+}
+
+.advanced-toggle:hover {
+  color: var(--fg);
+  background: var(--control);
+}
+
+.advanced-title {
+  flex: none;
+  font: 600 12.5px/1 var(--ui);
+}
+
+.advanced-toggle .icon {
+  transform: rotate(-90deg);
+  transition: transform var(--t-med) var(--ease-out);
+}
+
+.advanced.is-open .advanced-toggle .icon {
+  transform: none;
+}
+
+.advanced-summary {
+  flex: 1;
+  margin-left: 6px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.advanced-body {
+  padding-bottom: 4px;
+  animation: fade-in var(--t-med) var(--ease-out);
+}
+
+/* sharing another project: one row that opens a search, in place */
+.pick-trigger.is-row {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--r-tray);
+  justify-content: flex-start;
+}
+
+.pick-trigger.is-row > .icon:first-child {
+  color: var(--p-you-ink);
+}
+
+.pick-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-3);
+}
+
+.pick-trigger.is-row > .icon:last-child {
+  color: var(--fg-3);
+}
+
+.picker {
+  padding: 6px;
+  scroll-margin: 8px 0 40px;
+  animation: pick-in var(--t-med) var(--ease-out);
+}
+
+@keyframes pick-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.picker-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.picker-head .search {
+  flex: 1;
+}
+
+/* Seven and a half rows: enough to choose from, and a cut-off row says there is more. */
+.picker > .scroll {
+  max-height: 262px;
+  margin-top: 4px;
+}
+
+.picker > .scroll[data-more-below] {
+  --fade-bottom: 28px;
+}
+
+.scroll-body.pick-scroll {
+  padding: 0;
+}
+
+.pick-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: var(--r-btn);
+  color: var(--fg-2);
+  cursor: pointer;
+  scroll-margin: 4px 0 28px;
+}
+
+.pick-option > .icon {
+  color: var(--fg-3);
+}
+
+.pick-option[aria-selected="true"] {
+  color: var(--fg);
+  background: var(--control);
+}
+
+.pick-option[aria-selected="true"] > .icon {
+  color: var(--p-you-ink);
+}
+
+.pick-name {
+  flex: 1;
+  font: 700 13.5px/1.2 var(--display);
+  font-stretch: 85%;
+}
+
+.pick-name mark {
+  color: var(--p-you-ink);
+}
+
+.pick-meta {
+  flex: none;
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+/* "No project" sits apart, by a gap. */
+.pick-option.is-apart {
+  margin-top: 10px;
+}
+
+.pick-empty {
+  padding: 10px 8px 6px;
+}
+
+/* my dev servers, and whether they get each */
+.my-servers {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 2px 0 6px;
+}
+
+.my-server {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 3px 4px 3px 10px;
+  border-radius: 10px;
+  background: var(--tray);
+}
+
+.my-server-title {
+  flex: 0 1 auto;
+}
+
+.who {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+.my-server.is-excluded .my-server-title,
+.my-server.is-excluded .who {
+  color: var(--fg-3);
+}
+
+.my-server.is-excluded b {
+  font-weight: 500;
+}
+
+.extra-ports {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
+  padding: 0 2px;
+}
+
+.extra-ports .opt-label {
+  flex: none;
+  min-height: 24px;
+}
+
+.extra-ports .opt-hint {
+  margin-bottom: 6px;
+}
+
+.extra-ports .field-hint {
+  margin-top: 4px;
+}
+
+.port-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.port-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+  padding: 0 2px 0 8px;
+  border-radius: 7px;
+  background: var(--tray);
+}
+
+.port-chip-remove {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  color: var(--fg-3);
+}
+
+.port-chip-remove:hover {
+  color: var(--fg);
+  background: var(--control);
+}
+
+.remove-link {
+  align-self: center;
+  margin-top: 6px;
+  color: var(--fg-3);
+}
+
+/* ── what they share ──────────────────────────────── */
+
+/* The connection, quiet at the end: how, and whether they are in my T3 Code. */
+.card.connection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 12px 10px;
+}
+
+.connection .link-line {
+  padding: 0 2px;
+  font-size: 13px;
+  color: var(--fg);
+}
+
+/* A line with a small button at its end: in T3 Code, or my agents' link */
+.connection-row,
+.agent-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.connection-row .hint,
+.agent-link .hint {
+  flex: 1;
+}
+
+/* Their projects and sessions, a row each */
+.their-shares li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 2px;
+  font-size: 13px;
+}
+
+.their-shares .icon {
+  color: var(--fg-3);
+}
+
+.their-live {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fc-ink);
+}
+
+.detail .card .ports {
+  margin: 0 -6px 6px;
+}
+
+/* In the friend's view the T3 Code prompt is a block of its own, on the page. */
+.detail .open-in-t3 {
+  padding: 10px 10px 10px 14px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+/* ── permanent access: a title and one sentence, then what it gives ─── */
+
+.permanent {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 2px 2px 10px;
+}
+
+.permanent-title {
+  font-size: 15px;
+  font-stretch: 85%;
+}
+
+.card.permanent.is-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 14px 12px;
+}
+
+.permanent-offer {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* ── removing: you, a cut line, them ──────────────── */
+
+.parting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 14px 14px;
+  text-align: center;
+}
+
+.parting .actions {
+  align-self: stretch;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.parting .notice {
+  text-align: left;
+}
+
+.parting-title {
+  font-size: 19px;
+}
+
+.lede {
+  color: var(--fg-2);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.lobby.is-parted {
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 6px;
+}
+
+.lobby-cut {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--fg-3);
+  background: var(--control);
+}

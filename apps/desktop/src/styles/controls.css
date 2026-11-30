@@ -1,0 +1,835 @@
+/* ── buttons: keycaps with a darker bottom edge; pressed, they sink ─── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--r-btn);
+  font: 600 13px/1 var(--ui);
+  white-space: nowrap;
+  transition:
+    transform var(--t-fast) var(--ease-out),
+    box-shadow var(--t-fast) var(--ease-out),
+    background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+}
+
+/* A marigold key that can't be pressed goes flat grey: it isn't yours to use right now. */
+.btn-signal:disabled {
+  opacity: 1;
+  background: var(--control);
+  color: var(--fg-3);
+  box-shadow: none;
+}
+
+.btn-signal {
+  background: var(--signal);
+  color: var(--on-signal);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -2px 0 var(--signal-lip);
+}
+
+.btn-key {
+  background: var(--key);
+  color: var(--fg);
+  box-shadow: inset 0 1px 0 var(--key-top), inset 0 -2px 0 var(--key-lip), 0 0 0 1px var(--line);
+}
+
+/* A flat key, told from what is around it by tone only. */
+.btn-flat {
+  background: var(--control);
+  color: var(--fg);
+}
+
+.btn-flat:not(:disabled):hover {
+  background: color-mix(in oklab, var(--control) 86%, var(--fg));
+}
+
+.btn-flat:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+/* Only ever confirms handing over code execution. */
+.btn-danger {
+  background: var(--danger);
+  color: var(--on-danger);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 -2px 0 var(--danger-lip);
+}
+
+.btn-ghost {
+  color: var(--fg-2);
+}
+
+.btn-ghost:not(:disabled):hover {
+  background: var(--control);
+  color: var(--fg);
+}
+
+.btn-signal:not(:disabled):hover {
+  filter: brightness(1.05);
+}
+
+.btn-key:not(:disabled):hover {
+  color: var(--fg);
+  background: color-mix(in oklab, var(--key) 90%, var(--fg));
+}
+
+.btn-signal:not(:disabled):active,
+.btn-key:not(:disabled):active,
+.btn-danger:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.btn-signal:not(:disabled):active {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 -1px 0 var(--signal-lip);
+}
+
+.btn-key:not(:disabled):active {
+  box-shadow: inset 0 1px 0 var(--key-top), inset 0 -1px 0 var(--key-lip), 0 0 0 1px var(--line);
+}
+
+.btn-lg {
+  height: 38px;
+  padding: 0 18px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+.btn-sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+.btn-xs {
+  height: 24px;
+  padding: 0 8px;
+  gap: 4px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+.btn-icon {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--fg-2);
+}
+
+.btn-icon.is-sm {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: var(--fg-3);
+}
+
+.btn-icon:not(:disabled):hover {
+  color: var(--fg);
+  background: var(--control);
+}
+
+/* ── small labels ─────────────────────────────────── */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 17px;
+  padding: 0 6px;
+  border-radius: 5px;
+  font: 600 10.5px/1 var(--ui);
+  color: var(--fg-2);
+  background: var(--control);
+}
+
+/* The red diamond: this option can run code on your computer. */
+.risk-mark {
+  display: inline-block;
+  flex: none;
+  margin-left: 4px;
+  vertical-align: 0.1em;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--danger);
+  transform: rotate(45deg);
+}
+
+/* ── switch ───────────────────────────────────────── */
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  transition:
+    background-color var(--t-med) var(--ease-out),
+    box-shadow var(--t-med) var(--ease-out);
+}
+
+.switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--fg-3);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  transition:
+    transform var(--t-med) var(--ease-spring),
+    background-color var(--t-med) var(--ease-out);
+}
+
+.switch[aria-checked="true"] {
+  background: var(--signal);
+  box-shadow: inset 0 -1.5px 0 var(--signal-lip);
+}
+
+.switch[aria-checked="true"].is-risky {
+  background: var(--danger);
+  box-shadow: inset 0 -1.5px 0 var(--danger-lip);
+}
+
+.switch[aria-checked="true"] .switch-knob {
+  transform: translateX(14px);
+  background: #fff;
+}
+
+.switch:disabled {
+  opacity: 0.4;
+}
+
+.switch:not(:disabled):active .switch-knob {
+  width: 17px;
+}
+
+.switch[aria-checked="true"]:not(:disabled):active .switch-knob {
+  transform: translateX(11px);
+}
+
+/* ── segmented control and tabs: a sliding keycap thumb ─── */
+
+.seg,
+.tabs {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--well);
+}
+
+.seg-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  width: var(--thumb-w, 0);
+  transform: translateX(var(--thumb-x, 0));
+  border-radius: 7px;
+  background: var(--key);
+  box-shadow: inset 0 1px 0 var(--key-top), inset 0 -2px 0 var(--key-lip), 0 0 0 1px var(--line-2);
+  opacity: 0;
+}
+
+[data-thumb] > .seg-thumb {
+  opacity: 1;
+}
+
+[data-slide] > .seg-thumb {
+  transition:
+    transform var(--t-med) var(--ease-out),
+    width var(--t-med) var(--ease-out),
+    background-color var(--t-med) var(--ease-out),
+    box-shadow var(--t-med) var(--ease-out);
+}
+
+.seg-opt,
+.tab {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font: 600 12px/1 var(--ui);
+  color: var(--fg-2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--t-med) var(--ease-out);
+}
+
+.seg-opt:hover,
+.tab:hover {
+  color: var(--fg);
+}
+
+.seg-opt[data-active],
+.tab[aria-selected="true"] {
+  color: var(--fg);
+}
+
+.seg-opt:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.seg[aria-disabled] {
+  opacity: 0.45;
+}
+
+.seg[aria-disabled] .seg-opt {
+  cursor: default;
+}
+
+.seg-opt .risk-mark {
+  margin-left: 0;
+}
+
+.seg-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The preset picker: bigger, and your choice is marigold. */
+.seg.is-lg {
+  border-radius: 10px;
+}
+
+.seg.is-lg .seg-opt {
+  height: 30px;
+  font-size: 12.5px;
+}
+
+.seg.is-lg .seg-thumb {
+  border-radius: 8px;
+  background: var(--signal);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -2px 0 var(--signal-lip);
+}
+
+.seg.is-lg .seg-opt[data-active] {
+  color: var(--on-signal);
+}
+
+/* A picked option that can run code: a red-tinted thumb, never marigold. */
+.seg.is-risky .seg-thumb,
+.seg.is-lg.is-risky .seg-thumb {
+  background: color-mix(in oklab, var(--danger) 16%, var(--key));
+  box-shadow: inset 0 1px 0 var(--key-top), inset 0 -2px 0 var(--danger-lip), 0 0 0 1px var(--danger-line);
+}
+
+.seg.is-risky .seg-opt[data-active] {
+  color: var(--danger-ink);
+}
+
+.tabs {
+  margin: 0 12px 8px;
+  flex: none;
+}
+
+.tab {
+  flex-basis: 0;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+/* ── checkbox ─────────────────────────────────────── */
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 6px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.check:hover {
+  background: var(--control);
+}
+
+.check-box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: transparent;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+
+.check input:checked + .check-box {
+  background: var(--signal);
+  color: var(--on-signal);
+  box-shadow: inset 0 -1.5px 0 var(--signal-lip);
+}
+
+.check input:focus-visible + .check-box {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ── text fields ──────────────────────────────────── */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-label {
+  font: 700 13px/1 var(--display);
+  font-stretch: var(--display-wdth);
+  color: var(--fg-2);
+}
+
+.field-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--fg-3);
+}
+
+.field-hint .icon {
+  margin-top: 2px;
+}
+
+.field-hint.is-problem {
+  color: var(--fg);
+}
+
+.field-row {
+  display: flex;
+  gap: 6px;
+}
+
+.field-row > .input {
+  flex: 1;
+}
+
+.input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.input-wrap .input {
+  padding-right: 32px;
+}
+
+.input-wrap .btn-icon {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+
+.input {
+  min-width: 0;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line-2), inset 0 2px 0 var(--scrim);
+  color: var(--fg);
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+
+.input.mono {
+  font-size: 12px;
+}
+
+.input::placeholder {
+  color: var(--fg-3);
+  opacity: 1;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.input[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--fg-2), inset 0 2px 0 var(--scrim);
+}
+
+.input:disabled {
+  opacity: 0.6;
+}
+
+/* A search field: a magnifier in the well, the text after it. */
+.search {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.search > .icon {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: var(--fg-3);
+  pointer-events: none;
+}
+
+.search .input {
+  padding-left: 31px;
+}
+
+.search.is-sm .input {
+  height: 28px;
+  font-size: 12.5px;
+}
+
+mark {
+  background: none;
+  color: inherit;
+}
+
+/* ── notices ──────────────────────────────────────── */
+
+.notice {
+  display: flex;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: var(--r-tray);
+  background: var(--tray);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--fg-2);
+}
+
+.notice > .icon {
+  margin-top: 1.5px;
+  color: var(--fg-3);
+}
+
+.notice-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.notice.is-problem {
+  color: var(--fg);
+}
+
+.notice.is-problem > .icon {
+  color: var(--fg);
+}
+
+
+/* ── setting rows ─────────────────────────────────── */
+
+.opt {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  min-height: 32px;
+  padding: 2px 2px;
+}
+
+.opt-label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.opt-label .icon {
+  color: var(--fg-3);
+}
+
+.opt > .seg {
+  flex: none;
+  min-width: 196px;
+}
+
+.opt > .seg .seg-opt {
+  flex: 1 0 auto;
+}
+
+.opt-hint {
+  flex-basis: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 0 0 6px 22px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--fg-3);
+  text-wrap: pretty;
+}
+
+/* No icon in the label: the hint lines up with the label itself. */
+.opt:not(:has(> .opt-label > .icon)) > .opt-hint {
+  margin-left: 0;
+}
+
+.opt-hint .icon {
+  margin-top: 2px;
+}
+
+.opt-hint.is-risk,
+.opt.is-risk .opt-hint {
+  color: var(--danger-ink);
+}
+
+.opt-hint.is-risk .icon,
+.opt.is-risk .opt-hint .icon,
+.opt.is-risk .opt-label .icon {
+  color: var(--danger);
+}
+
+.opt.is-held .opt-label {
+  color: var(--fg-2);
+}
+
+/* ── cards ────────────────────────────────────────── */
+
+.card {
+  padding: 10px 12px 12px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.card-title {
+  padding: 2px 2px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg-2);
+  letter-spacing: 0.01em;
+}
+
+.card > .hint {
+  padding: 0 2px;
+}
+
+/* ── people ───────────────────────────────────────── */
+
+.avatar {
+  --s: 36px;
+  --cut: var(--surface);
+  position: relative;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  border-radius: var(--r-avatar);
+}
+
+.avatar-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.avatar.is-lg {
+  --s: 52px;
+  border-radius: 16px;
+}
+
+.avatar.is-sm {
+  --s: 28px;
+  border-radius: 9px;
+}
+
+.avatar.is-xs {
+  --s: 18px;
+  border-radius: 6px;
+}
+
+.avatar.is-asleep .avatar-face {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.avatar.is-empty {
+  color: var(--fg-3);
+}
+
+/* Someone not known yet: a plain tile with their initial. */
+.avatar.is-stranger {
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--s) * 0.42);
+  color: var(--fg-2);
+  background: var(--control);
+}
+
+/* presence: a ring in their colour and a dot that breathes */
+.avatar.has-ring::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: calc(var(--r-avatar) + 3px);
+  box-shadow: 0 0 0 2px var(--fc);
+  opacity: 0.9;
+}
+
+.avatar.is-lg.has-ring::after {
+  border-radius: 19px;
+}
+
+.avatar.is-sm.has-ring::after {
+  inset: -2.5px;
+  border-radius: 11px;
+  box-shadow: 0 0 0 1.5px var(--fc);
+}
+
+.avatar.has-ring::before {
+  content: "";
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fc);
+  box-shadow: 0 0 0 3px var(--cut);
+}
+
+.avatar.is-lg.has-ring::before {
+  width: 14px;
+  height: 14px;
+}
+
+.avatar.is-sm.has-ring::before {
+  width: 9px;
+  height: 9px;
+  right: -3px;
+  bottom: -3px;
+  box-shadow: 0 0 0 2.5px var(--cut);
+}
+
+.avatar.is-online::before {
+  animation: breathe 3.2s var(--ease-out) infinite;
+}
+
+/* Connecting: the ring goes dashed-quiet and the dot hollow. */
+.avatar.is-connecting::after {
+  opacity: 0.35;
+}
+
+.avatar.is-connecting::before {
+  background: var(--cut);
+  box-shadow: 0 0 0 3px var(--cut), inset 0 0 0 2px var(--fc);
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  60%,
+  100% {
+    box-shadow: 0 0 0 3px var(--cut), 0 0 0 3px color-mix(in oklab, var(--fc) 0%, transparent);
+  }
+  20% {
+    box-shadow: 0 0 0 3px var(--cut), 0 0 0 6px color-mix(in oklab, var(--fc) 35%, transparent);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ── connection: ping bars ────────────────────────── */
+
+.link-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+.ping {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  flex: none;
+  height: 10px;
+}
+
+.ping i {
+  width: 2.5px;
+  border-radius: 1px;
+  background: var(--fg-3);
+  opacity: 0.35;
+}
+
+.ping i:nth-child(1) { height: 3px; }
+.ping i:nth-child(2) { height: 5.5px; }
+.ping i:nth-child(3) { height: 8px; }
+.ping i:nth-child(4) { height: 10px; }
+
+.ping.is-direct i,
+.ping.is-relayed i:nth-child(-n + 2) {
+  background: var(--fg);
+  opacity: 1;
+}
+
+.ping.is-measuring i {
+  animation: sweep 1.2s ease-in-out infinite;
+}
+
+.ping.is-measuring i:nth-child(2) { animation-delay: 0.15s; }
+.ping.is-measuring i:nth-child(3) { animation-delay: 0.3s; }
+.ping.is-measuring i:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes sweep {
+  30% {
+    background: var(--fg);
+    opacity: 1;
+  }
+}
+
+.spinner {
+  flex: none;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Co-op for T3 Code: you (marigold keycap) and player 2 (outlined), on the app's night background. -->
+  <defs>
+    <clipPath id="p1">
+      <rect x="216" y="317" width="338" height="338" rx="117"/>
+    </clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#1c1b20"/>
+  <rect x="100.5" y="100.5" width="823" height="823" rx="184.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <g clip-path="url(#p1)">
+    <rect x="216" y="317" width="338" height="338" fill="#c9840a"/>
+    <rect x="216" y="295" width="338" height="338" rx="117" fill="#ffb31f"/>
+  </g>
+  <rect x="443.5" y="343" width="338" height="338" rx="117" fill="none" stroke="#f5f2ec" stroke-width="52"/>
+</svg>
